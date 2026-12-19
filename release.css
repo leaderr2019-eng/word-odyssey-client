@@ -1,0 +1,25 @@
+#dawn{position:fixed;inset:0;display:grid;place-items:center;z-index:500;background:linear-gradient(#123748aa,#0f3443e8),url(view-0.webp) center/cover;text-align:center;color:#fff4ce;font:600 19px Georgia;letter-spacing:.3em;text-shadow:0 3px 14px #143c48}
+#dawn b,#dawn strong,#dawn small{display:block}#dawn b{font-size:64px;color:#ffdd85;animation:glow .95s both}#dawn strong{font-size:clamp(34px,10vw,64px);letter-spacing:.04em;margin:4px 0 14px}#dawn small{font:600 11px system-ui}
+@keyframes glow{from{transform:rotate(-60deg) scale(.5);opacity:.2}to{filter:drop-shadow(0 0 22px gold)}}
+@keyframes arrive{from{opacity:.3;transform:translateY(7px)}}
+@keyframes breathe{to{box-shadow:0 0 0 8px #48b68955}}
+#app>main,dialog[open]{animation:arrive .24s ease-out}
+.letter.guide{background:#ffde84;outline:3px solid #19766f;animation:breathe .7s ease-in-out infinite alternate}
+.emblem{display:inline-block;width:1.24em;height:1.24em;line-height:1;vertical-align:-.26em;pointer-events:none;flex:none}
+.emblem>svg,.emblem>.pic{display:block;width:100%;height:100%;margin:0}
+#shuffle .emblem{width:.9em;height:.9em;vertical-align:middle}
+.sunburst{margin:auto;display:grid;place-items:center;color:#ffdc86;background:radial-gradient(#d3903988,transparent 70%);height:78px}
+.sunburst .glyph{width:62px;height:62px;animation:glow .64s both}
+button.video{display:block;margin:10px auto 0;background:linear-gradient(#237c72,#125459);border-color:#91dec7;color:#fff7d4;font-weight:650}
+.video small{display:block;font-size:10px;color:#cbfce5}
+.tools:has(.video){gap:4px}.tools:has(.video) button{padding:7px;min-width:55px;min-height:42px;font-size:14px;margin:0}
+body.waiting{cursor:progress;pointer-events:none}#adWait{position:fixed;inset:auto 0 0;background:#133e45;color:white;padding:14px;text-align:center}
+@media(max-height:600px){.sunburst{height:44px}.sunburst .glyph{width:38px;height:38px}.tools:has(.video) button{font-size:12px;padding:4px}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+
+body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#app,dialog{user-select:none;-webkit-user-select:none}
+input,textarea{user-select:text;-webkit-user-select:text}
+#app{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+#message{font-weight:600;text-shadow:0 1px 5px #112739}
+@media (max-width:380px){.puzzle .tools button{min-width:52px;padding:4px 6px}}

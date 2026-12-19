@@ -42,7 +42,7 @@ function visitor(a,j){
 }
 function activities(){
  const a=initActivities();save();screen='activities';scenery(21);window.scrollTo(0,0);
- const data=[['Задания','taskScreen','book','Сегодня и за неделю'],['Календарь','calendarScreen','sun',a.calendar+' / 30 дней'],['Колесо удачи','spinScreen','star',a.spin===dayKey()?'До завтра':'Бесплатно'],['Достижения','achievementScreen','crown',a.achievements.length+' / 4'],['Картины','pictureScreen','map',Math.min(20,Math.floor(a.pictures/9))+' / 20'],['Кроссворд дня','start(true)','gift',state.daily===dayKey()?'Решён':'50 монет'],['Спринт','sprintStart','sun','60 секунд'],['Тайное слово','secretStart','book','6 попыток']];
+ const data=[['Задания','taskScreen','book','Сегодня и за неделю'],['Календарь','calendarScreen','sun',a.calendar+' / 30 дней'],['Колесо удачи','spinScreen','star',a.spin===dayKey()?extraSpin()?'Ещё за видео':'До завтра':'Бесплатно'],['Достижения','achievementScreen','crown',a.achievements.length+' / 4'],['Картины','pictureScreen','map',Math.min(20,Math.floor(a.pictures/9))+' / 20'],['Кроссворд дня','start(true)','gift',state.daily===dayKey()?'Решён':'50 монет'],['Спринт','sprintStart','sun','60 секунд'],['Тайное слово','secretStart','book','6 попыток']];
  app.innerHTML=header()+`<main class="green"><h2>Приключения</h2><button class="winter" onclick="eventScreen()">Зимняя сказка<small>❄ ${a.event} · Сундуки ${a.eventClaims.length}/5</small></button><div class="quests">${data.map(([t,f,k,s])=>`<button onclick="${f.includes('(')?f:f+'()'}">${ico(k)}<b>${t}</b><small>${s}</small></button>`).join('')}</div></main>`
 }
 function updateBar(){
@@ -63,15 +63,16 @@ function calendarScreen(){
 const prizes=['30 🪙','60 🪙','20 🌱','15 💧','100 🪙'];
 function spinScreen(){
  let a=initActivities(),done=a.spin===dayKey(),n=done?a.lastPrize??0:0;
- activityDialog('Колесо удачи',`<div class="dial"><div id="disc" style="transform:rotate(${-n*72}deg)">${prizes.map((p,i)=>`<b style="transform:rotate(${i*72}deg)">${p}</b>`).join('')}</div></div><p id="win">${done&&a.lastPrize!=null?'Твой приз · '+prizes[n]:'Одно вращение каждый день'}</p><button id="spin" class="gold" ${done?'disabled':''} onclick="spinPrize()">${done?'До завтра':'Вращать'}</button>`)
+ activityDialog('Колесо удачи',`<div class="dial"><div id="disc" style="transform:rotate(${-n*72}deg)">${prizes.map((p,i)=>`<b style="transform:rotate(${i*72}deg)">${p}</b>`).join('')}</div></div><p id="win">${done&&a.lastPrize!=null?'Твой приз · '+prizes[n]:'Одно вращение каждый день'}</p><button id="spin" class="gold" ${done?'disabled':''} onclick="spinPrize()">${done?'До завтра':'Вращать'}</button><div id="moreSpin">${extraSpin()?videoButton('spin','Ещё раз'):''}</div>`)
 }
-function spinPrize(){
- const a=initActivities();if(a.spin===dayKey())return;
+function spinPrize(extra=false){
+ const a=initActivities();if(extra?!extraSpin():a.spin===dayKey())return;
+ if(extra){a.extra=dayKey();$('moreSpin').replaceChildren()}
  const n=Math.floor(Math.random()*5);a.spin=dayKey();a.lastPrize=n;
  if(n===2)state.garden.seeds+=20;else if(n===3)state.garden.dew+=15;else state.coins+=parseInt(prizes[n]);
  save();updateBar();$('spin').disabled=true;
  let el=$('disc');el.style.transform='rotate('+(1800-n*72)+'deg)';
- setTimeout(()=>{if(el===$('disc')&&modal.open){$('win').textContent='Твой приз · '+prizes[n];$('spin').textContent='До завтра';tone(880)}},matchMedia('(prefers-reduced-motion: reduce)').matches?0:2850)
+ setTimeout(()=>{if(el===$('disc')&&modal.open){$('win').textContent='Твой приз · '+prizes[n];$('spin').textContent='До завтра';if(extraSpin())$('moreSpin').innerHTML=videoButton('spin','Ещё раз');tone(880)}},matchMedia('(prefers-reduced-motion: reduce)').matches?0:2850)
 }
 function chest(text){
  return '<div class="boxArt"><i></i><b>✦</b></div><div class="drop">'+text+'</div>'
@@ -117,7 +118,7 @@ function settings(){
 function toggleMusic(on){music=on;localStorage.setItem('wo-melody',+on);playAmbient()}
 function playAmbient(){
  clearInterval(musicTimer);if(river){river.stop();river=null}
- if(document.hidden||!(music||nature))return;
+ if(blocked()||!(music||nature))return;
  audio??=new AudioContext();audio.resume();
  if(nature){
   let b=audio.createBuffer(1,audio.sampleRate*4,audio.sampleRate),d=b.getChannelData(0),v=0;

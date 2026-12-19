@@ -115,6 +115,6 @@ function shop(){
  const done=online.today===new Date().toISOString().slice(0,10)&&online.gift===online.today;
  app.innerHTML=header()+`<main class="green shop"><div class="shopHead"><small>WORD ODYSSEY</small><h2>Лавка путника</h2>🌱 ${state.garden.seeds}　💧 ${state.garden.dew}　✦ ${state.hints||0}</div>
  <button class="present" onclick="dailyPresent()" ${done?'disabled':''}>${ico('gift')}<span>${done?'Подарок получен':'Подарок дня · 25 монет'}<small>${online.token?'Обновление в 03:00 МСК':'Войти в профиль'}</small></span>›</button>
- <div class="wares">${goods.map(([n,d,c,cost,currency,pic],i)=>`${i===4?'<h3>Украшения для сада</h3><small>Сразу займут свободное место. Снятие без возврата.</small>':''}<button ${canBuy(i)?'':'disabled'} onclick="buy(${i})">${shopArt(i,pic)}<strong>${n}</strong><small>${i>=4&&!state.garden.slots.includes(null)?'Нет свободных мест':d}</small><b>${c}</b></button>`).join('')}</div>
+ ${videoButton("chest","Сундук · 40 монет")}<div class="wares">${goods.map(([n,d,c,cost,currency,pic],i)=>`${i===4?'<h3>Украшения для сада</h3><small>Сразу займут свободное место. Снятие без возврата.</small>':''}<button ${canBuy(i)?'':'disabled'} onclick="buy(${i})">${shopArt(i,pic)}<strong>${n}</strong><small>${i>=4&&!state.garden.slots.includes(null)?'Нет свободных мест':d}</small><b>${c}</b></button>`).join('')}</div>
  <button onclick="garden()">В сад</button></main>`
 }

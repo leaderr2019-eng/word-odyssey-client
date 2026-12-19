@@ -95,7 +95,7 @@ function ranking(){
  screen='ranking';daily=false;window.scrollTo(0,0);
  app.innerHTML=header()+`<main class="profile">
  <section class="panel summit" id="playerCard">${online.token?'':`<h2>Профиль игрока</h2><p>Сохраняй игру на разных устройствах</p>
- <form onsubmit="registerOnline(event)"><select aria-label="Аватар" id="avatar"><option>🌿</option><option>🦊</option><option>🦋</option><option>🦉</option></select>
+ <form onsubmit="registerOnline(event)"><select aria-label="Аватар" id="avatar"><option value="🌿">Росток</option><option value="🦊">Лис</option><option value="🦋">Бабочка</option><option value="🦉">Сова</option></select>
  <input id="nickname" minlength="2" maxlength="24" placeholder="Имя игрока" required><button class="gold">Создать профиль</button></form>
  ${progressPanel()}<button onclick="transfer(false)">У меня есть файл профиля</button>`}</section>
  <div class="syncStatus">${esc(statusText)}</div>
@@ -149,7 +149,7 @@ async function transferFile(e,out){
   if(out){
    const payload=enc.encode(JSON.stringify({id:online.id,token:online.token}));
    const blob=new Blob([data,await crypto.subtle.encrypt(mode,key,payload)]);
-   let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='WordOdyssey.wo';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+   if(window.Odyssey){let r=new FileReader();r.onload=()=>Odyssey.exportProfile(r.result.split(',')[1]);result.textContent='Выбери папку для сохранения файла.';r.readAsDataURL(blob);return}let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='WordOdyssey.wo';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
    result.textContent='Сохрани файл. Пароль восстановить нельзя.';
   }else{
    const account=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt(mode,key,data.slice(28))));
