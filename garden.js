@@ -1,0 +1,13 @@
+const plants=['Ромашка','Лаванда','Тюльпан','Мак','Ирис','Пион','Роза','Лилия','Астра','Гортензия','Подсолнух','Нарцисс','Крокус','Фиалка','Жасмин','Сирень','Вереск','Лотос','Орхидея','Камелия','Магнолия','Сакура','Клён','Берёза','Ива','Кедр','Ель','Глициния','Лунный цветок','Золотое дерево'];
+const decorations=['Камень','Скамейка','Фонарь','Горшок','Арка','Кормушка','Мостик','Фонтан','Пруд','Беседка','Ветряк','Колодец','Статуя','Качели','Мозаика','Домик птиц','Кристалл','Чайный домик','Лунные ворота','Золотой фонтан'];
+const butterflies=['Капустница','Лимонница','Адмирал','Павлиний глаз','Крапивница','Махаон','Голубянка','Перламутровка','Монарх','Морфо','Аполлон','Стеклянница','Лунная','Радужная','Золотая'];
+const animals=['Ёж','Белка','Кролик','Синица','Лисёнок','Сова','Олень','Панда','Полярная сова','Золотой олень'];
+function initGarden(){if(!state.garden)state.garden={seeds:60+Math.min(100,state.total*2),dew:30,slots:Array(6).fill(null),butterflies:[],animals:[],harvests:0};save()}
+function gardenReward(d){initGarden();state.garden.seeds+=d?15:5;state.garden.dew+=d?10:2}
+function rarity(i,n){return ['Обычный','Редкий','Эпический','Легендарный'][Math.min(3,Math.floor(i*4/n))]}
+function expandCost(){return 30+Math.floor((state.garden.slots.length-6)/3)*15}
+function expandGarden(){let g=state.garden,c=expandCost();if(g.slots.length>=24)return;if(g.seeds<c)return show('Расширение','Недостаточно семян.');g.seeds-=c;g.slots.push(null,null,null);save();garden(Math.ceil(g.slots.length/6)-1)}
+function placePlot(i,type,id){let g=state.garden,c=type==='plant'?5+id:10+id*2;if(g.slots[i]!==null||state.total<id*2||g.seeds<c)return;g.seeds-=c;g.slots[i]={type,id,water:0};save();modal.close();garden()}
+function water(i){let g=state.garden,p=g.slots[i];if(!p||p.type!=='plant'||p.water>=2||g.dew<3)return;g.dew-=3;p.water++;tone(560);save();modal.close();garden()}
+function harvest(i){let g=state.garden,p=g.slots[i];if(!p||p.type!=='plant'||p.water<2)return;p.water=0;g.harvests++;activityHarvest();let coins=8+p.id+perk("crop");state.coins+=coins;let found=[];if(g.harvests%2===0&&g.butterflies.length<15){let id=g.butterflies.length;g.butterflies.push(id);found.push(butterflies[id])}if(g.harvests%5===0&&g.animals.length<10){let id=g.animals.length;g.animals.push(id);found.push(animals[id])}save();modal.close();garden();show('Урожай собран',`+${coins} монет · +5 XP${found.length?'<p>Новые коллекции: '+found.join(', ')+'</p>':''}`)}
+function removePlot(i){state.garden.slots[i]=null;save();modal.close();garden()}

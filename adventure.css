@@ -1,0 +1,31 @@
+#coins{cursor:pointer;white-space:nowrap}#coins:after{content:' ＋';color:#ffdc8d}
+.dock button{font-size:clamp(10px,3vw,13px)}
+.shopHead,.cup{width:100%;border-radius:22px;background:linear-gradient(125deg,#133f4bec,#16374bed);padding:13px;border:1px solid #ffebcc44}
+.shopHead h2{margin-bottom:10px}.shopHead small{letter-spacing:4px;color:#ffe1a3}
+.present,.helper,.cup section{display:flex;align-items:center;justify-content:space-around;gap:8px}
+.present{width:100%;background:linear-gradient(105deg,#175c57,#286450);border-color:#ffe8b18f}
+.present small,.helper small,.frames small,.cup strong{display:block;font-size:12px}
+.wares,.frames{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.wares button{background:#102e3ff5;display:grid;justify-items:center;align-content:space-between;gap:5px;font-size:14px;padding:10px 5px}
+.wares button:disabled,.present:disabled{opacity:.82;filter:grayscale(.66)}
+.wares b{border-radius:14px;color:#532e14;background:#ffda8b;padding:6px 12px}
+.wares .pic{width:min(80px,19vw)}
+.wares h3,.wares>small{grid-column:span 2;margin:0;text-shadow:0 1px 5px #000}
+.wares h3{margin-top:12px}
+.xp{width:100%;margin-top:12px;padding:8px 14px;font-size:14px}
+.xp progress{margin:6px auto}
+.helper{justify-content:center;margin-top:8px}
+.helper .pic{width:54px}
+.crest,.iconFrame{border-radius:50%;border:2px solid #e8c484;display:inline-grid;place-items:center}
+.iconFrame{width:34px;height:34px;flex-shrink:0}
+.rim1{border:3px double #81ffbe;box-shadow:0 0 12px #61f5c381}
+.rim2{border:3px solid #94d9ff;outline:2px dotted #47bcec;box-shadow:0 0 12px #1fa6f3}
+.rim3{border:4px double #f4caff;box-shadow:0 0 14px #c46afa,inset 0 0 9px #dc63eb}
+.rim4{border:4px double #fff29c;outline:3px dotted #ffc849;box-shadow:0 0 16px #f7af44}
+.frames button{display:grid;gap:6px;font-size:14px}
+.cup>div{font:24px Georgia;color:#ffdd9b}
+.cup section{margin:12px auto;color:#ffda95}
+.cup button{margin:3px;padding:10px;font-size:14px}
+#flash{position:fixed;z-index:2000;bottom:12%;left:50%;translate:-50%;font-size:14px;width:max-content;max-width:85vw;padding:12px 18px;background:#133e39;color:#fff4c9;border:1px solid #ffd99c;border-radius:20px;pointer-events:none}
+#cupState{font:12px system-ui;color:#ffe5a0}
+.merch{width:min(80px,19vw);filter:drop-shadow(0 3px 4px #051e2c70)}.wares>small{background:#102e3fd9;border-radius:12px;padding:8px}.wares button:disabled{opacity:.9}.cup+section{padding:12px}

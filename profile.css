@@ -1,0 +1,26 @@
+.profile{justify-content:flex-start;gap:12px}
+.profile section{background:#102e3ce8;padding:15px}
+.profile .summit{background:radial-gradient(ellipse at top,#487a7b,#173844 72%);box-shadow:0 12px 30px #132f4440}
+.crest{margin:auto;border-radius:50%;border:2px solid #e8c484;width:66px;line-height:62px;background:#224854;font-size:34px}
+.profile h2{font:26px Georgia;overflow-wrap:anywhere}
+.stats,.tabs,.rankrow{display:flex;align-items:center;justify-content:space-between}
+.stats{margin:18px 0 6px;font-size:12px;color:#c5dedc}
+.stats span,.tabs button{flex:1}
+.stats b{display:block;color:#ffdd9b;font:24px Georgia}
+.league{color:#ffdc95;background:none;border:none;font-weight:bold}
+progress{display:block;width:94%;margin:0 auto 6px;height:7px;accent-color:#e4ba76}
+.syncStatus{font-size:13px;color:#dcf7ed;background:#163543ce;border-radius:18px;padding:6px 12px}
+.rankrow{text-align:left;padding:10px 7px;border-bottom:1px solid #fff2;gap:10px}
+.rankrow b{flex:1;overflow-wrap:anywhere}
+.rankrow small{display:block;font-weight:400;color:#afd1ca}
+.rankrow strong{color:#ffde9e}
+.mine{background:#376159;border-radius:12px}
+.tabs{gap:6px;margin-bottom:12px}
+.tabs button{font-size:14px}
+details{width:100%;background:#163646bc;border-radius:16px;padding:10px}
+summary{cursor:pointer}
+details button,form input,form select,form button{margin:6px 2px;max-width:100%}
+form input,form select{font:16px system-ui;padding:10px;border:none;border-radius:12px;background:#fff5da;color:#174451}
+header button{padding:9px}
+header .account{font-size:14px;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app{overflow-wrap:anywhere}
