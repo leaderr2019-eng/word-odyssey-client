@@ -72,7 +72,7 @@ const glyphs={
  star:'M12 2L14 9L22 12L14 15L12 22L10 15L2 12L10 9Z'
 };
 function ico(name){const id=({map:0,garden:1,gift:10,book:3,crown:4,sun:15})[name];if(id!==undefined)return gem(id);return '<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyphs[name]+'"/></svg>'}
-function home(){clearGuide();
+function home(){clearGuide();if(pkPending)setTimeout(()=>{if(pkPending&&!modal.open&&screen==='home')joinStart()},0);
  drag=false;screen='home';daily=false;scenery();
  let n=state.level;
  app.innerHTML=header()+`<main class="landing"><div class="brand">${wordmark()}</div>${dust(14)}

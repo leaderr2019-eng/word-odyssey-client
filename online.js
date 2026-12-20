@@ -1,4 +1,4 @@
-const HOST='https://word-odyssey-server.onrender.com', OKEY='wo-online';
+const HOST='https://word-odyssey-server.onrender.com';let OKEY='wo-online';
 let online={};
 try{
  const profile=JSON.parse(localStorage.getItem(OKEY)||'{}');
@@ -16,15 +16,16 @@ function notice(s){
 }
 function plan(ms=900){
  clearTimeout(timer);
- if(!started||!online.token||conflict)return;
+ if(!started||!online.token||conflict||signingIn)return;
  if(online.base!==canon(state))notice('Изменения на устройстве');
  timer=setTimeout(()=>sync(),ms);
 }
 async function api(path,body,account=online){
  const headers={};
  if(body)headers['Content-Type']='application/json';
- if(account.token&&path!='/ranking')headers.Authorization='Bearer '+account.id+'.'+account.token;
- const r=await fetch(HOST+path,{method:body?'POST':'GET',headers,body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(85000)});
+ if(account.pk&&path!='/ranking')headers.Authorization='Pikabu '+await pkProof(account.pk);
+ else if(account.token&&path!='/ranking')headers.Authorization='Bearer '+account.id+'.'+account.token;
+ const r=await fetch(HOST+path,{method:body?'POST':'GET',headers,body:JSON.stringify(body),cache:'no-store',signal:AbortSignal.timeout(path==="/pikabu/profile"||path==="/pikabu/link"?18000:85000)});
  if(!r.ok)throw Object.assign(Error('HTTP '+r.status),{code:r.status});
  return r.json();
 }
@@ -46,8 +47,8 @@ function chooseCloud(remote){
  localStorage.setItem('wo-cloud-backup',JSON.stringify(conflict.save));
  online.base=canon(conflict.save);online.revision=conflict.revision;storeProfile();conflict=null;sync();
 }
-async function sync(restore=false){
- if(!online.token)return; if(busy){if(!restore)plan(1800);return;}
+async function sync(restore=false,linking=false){
+ if(!online.token||signingIn&&!linking)return; if(busy){if(!restore)plan(1800);return;}
  if(conflict&&!restore)return resolveCloud();
  if(online.url&&online.url.replace(/\/$/,'')!==HOST)return notice('Профиль другого сервера');
  busy=true;clearTimeout(timer);notice('Сверяем прогресс…');
@@ -61,10 +62,10 @@ async function sync(restore=false){
    return notice('Восстановление отменено');
   }
   if(d.save&&remote!==local&&remote!==online.base){
-   if(local===online.base&&['home','ranking'].includes(screen)&&!modal.open&&!sprint)return adopt(d);
+   if(!linking&&local===online.base&&['home','ranking'].includes(screen)&&!modal.open&&!sprint)return adopt(d);
    conflict=d;notice('Выбери версию в профиле');return;
   }
-  if(d.profile.rules!==9||d.profile.answerEdition!==answerEdition)return notice('Нужен сервер 0.9.1 · прогресс сохранён на устройстве');
+  if(d.profile.rules!==9||d.profile.answerEdition!==answerEdition)return notice('Нужно обновить сервер · прогресс сохранён на устройстве');
   online.revision=d.revision;collectCredit();local=canon(state);
   const sent=state.level;
   if(remote!==local){
@@ -73,7 +74,7 @@ async function sync(restore=false){
    if(out.verified)toast('Кубок недели · +1 очко');
   }
   online.proofs=(online.proofs||[]).filter(p=>p.level>=sent);
-  online.base=local;storeProfile();
+  localStorage.setItem(KEY,JSON.stringify(state));online.base=local;storeProfile();
   notice('Синхронизировано · № '+online.revision);
   if(screen==='ranking'){drawProfile();if($('ranks'))loadRanking()}
   if(local!==canon(state))plan();
@@ -85,17 +86,6 @@ async function sync(restore=false){
 const tiers=['Бронзовая','Серебряная','Золотая','Платиновая','Алмазная','Мастерская','Легендарная'];
 const steps=[0,5,15,30,50,80,120];
 const tier=n=>steps.filter(x=>x<=n).length-1;
-async function registerOnline(e){
- e.preventDefault();if(busy||online.token)return;
- let name=$('nickname').value.trim(),avatar=$('avatar').value;
- if(name.length<2)return notice('Нужно хотя бы два символа');
- busy=true;notice('Создаём профиль…');
- try{
-  let d=await api('/register',{name,avatar});
-  online={url:HOST,...d.profile,token:d.token,revision:0,goal:0};storeProfile();
-  busy=false;if(screen==='ranking')ranking();else plan();
- }catch{busy=false;notice('Не удалось создать профиль. Проверь подключение.')}
-}
 function transfer(out){
  if(!crypto.subtle)return show('Перенос','Открой игру через HTTPS или локальный файл в Chrome.');
  show(out?'Перенос профиля':'Вход по файлу',`<p>${out?'Сначала синхронизируй прогресс. Файл даёт доступ к аккаунту. Храни его и пароль отдельно.':'Выбери файл .wo и введи пароль. Загрузится последнее облачное сохранение.'}</p>
@@ -117,7 +107,7 @@ async function transferFile(e,out){
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:data.slice(0,16),iterations:600000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
   let mode={name:'AES-GCM',iv:data.slice(16,28)};
   if(out){
-   const payload=enc.encode(JSON.stringify({id:online.id,token:online.token}));
+   const payload=enc.encode(JSON.stringify({id:online.id,token:online.legacyToken||online.token}));
    const blob=new Blob([data,await crypto.subtle.encrypt(mode,key,payload)]);
    if(window.Odyssey){let r=new FileReader();r.onload=()=>Odyssey.exportProfile(r.result.split(',')[1]);result.textContent='Выбери папку для сохранения файла.';r.readAsDataURL(blob);return}let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='WordOdyssey.wo';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
    result.textContent='Сохрани файл. Пароль восстановить нельзя.';
@@ -134,7 +124,7 @@ async function transferFile(e,out){
 }
 function bootCloud(){
  started=true;
- if(online.token)sync();
+ if(online.token)plan(4000);
  addEventListener('online',()=>plan(50));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)plan(200)});
 }

@@ -6,7 +6,7 @@ const pkItems=[
 let pkWorking=false,pkPaying=false,pkRows=[],pkOwner='',pkReady='',pkLog=[],pkLoaded=false;
 function pkAccount(){
  const u=portal?.player;
- return online.token&&u?.isAuthorized&&u.id?online.id+':'+u.id:''
+ return online.pk===u?.id&&online.token&&u?.isAuthorized&&u.id?online.id+':'+u.id:''
 }
 function isPremium(){return !!pkOwner&&pkOwner===pkAccount()}
 function freeLetterKey(){return daily?'d'+ds.date:'l'+state.level}
@@ -38,7 +38,7 @@ function pkView(note=''){
  const history=active===pkReady&&active?pkLog.map(r=>'<p>'+esc(pkItems.find(x=>x[0]===r.sku)?.[1]||r.sku)+' · '+new Date(r.granted_at).toLocaleDateString('ru-RU')+'<br>№ '+esc(r.receipt)+'</p>').join(''):'';
  root.innerHTML='<p role="status">'+esc(note)+'</p>'+buttons+
  '<p>Премиум убирает рекламу на Пикабу. Без видео доступны буква на уровне, удвоение награды, ежедневный сундук и второе вращение.</p>'+
- (!online.token||conflict?'<button class="gold" onclick="modal.close();ranking()">Открыть профиль</button>':
+ (!online.pk||conflict?'<button class="gold" onclick="modal.close();ranking()">Открыть профиль</button>':
  '<button '+(pkWorking?'disabled':'')+' onclick="pkRefresh(true)">'+(active?'Проверить покупки':'Войти на Пикабу')+'</button>')+
  (history?'<details><summary>История · до 30 покупок</summary>'+history+'</details>':'')
 }
@@ -63,7 +63,7 @@ async function pkRefresh(login=false,auto=false){
  let msg='Проверяем покупки…',pending=false;
  pkView(msg);
  try{
-  if(!online.token){msg='Создай облачный профиль или восстанови его из файла .wo.';return}
+  if(!online.pk){msg='Открой профиль и войди через Пикабу для сохранения покупок.';return}
   if(!portal?.store){msg='Магазин доступен в игре на Пикабу.';return}
   if(login&&!portal.player.isAuthorized){
    pkPaying=true;lifecycle();try{await portal.auth.openAuthDialog()}finally{pkPaying=false;lifecycle()}
@@ -94,7 +94,7 @@ function pkBuy(sku){
  if(pkWorking||!pkReady||pkReady!==pkAccount()||conflict)return;
  const [id,title,rub]=pkItems.find(x=>x[0]===sku);
  if(!pkRows.some(x=>x.id===id&&x.price===rub*100&&x.currencyCode==='RUB')||id==='premium'&&isPremium())return;
- $('pkView').innerHTML='<h3>'+title+' · '+rub+' ₽</h3><p>Облачный профиль <b>'+esc(online.name)+'</b><br>Пикабу · '+esc(portal.player.name)+'</p><p>Первая покупка связывает эти два аккаунта. Для восстановления сохрани файл .wo и пароль к нему. Монеты поступят на общий баланс профиля. Премиум действует только на Пикабу.</p><button class="gold" onclick="pkOrder(\''+sku+'\')">К оплате · '+rub+' ₽</button> <button onclick="pkView()">Назад</button>'
+ $('pkView').innerHTML='<h3>'+title+' · '+rub+' ₽</h3><p>Облачный профиль <b>'+esc(online.name)+'</b><br>Пикабу · '+esc(portal.player.name)+'</p><p>Для восстановления войди на другом устройстве в этот же аккаунт Пикабу. Монеты поступят на общий баланс профиля. Премиум действует только на Пикабу.</p><button class="gold" onclick="pkOrder(\''+sku+'\')">К оплате · '+rub+' ₽</button> <button onclick="pkView()">Назад</button>'
 }
 async function pkOrder(sku){
  const account=pkAccount();

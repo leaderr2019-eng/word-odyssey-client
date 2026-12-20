@@ -27,11 +27,10 @@ function drawProfile(){
 function standings(){ranking(true)}
 function ranking(board=false){
  screen='ranking';daily=false;scenery(board?5:0);window.scrollTo(0,0);
- const transferTools=online.token?`<details><summary>Облако и перенос профиля</summary><button onclick="sync()">Синхронизировать</button><button onclick="sync(true)">Восстановить из облака</button><button onclick="transfer(true)">Скачать файл профиля</button></details>`:
- `<section class="vault"><h3>Сохранение в облаке</h3><form onsubmit="registerOnline(event)">
- <select aria-label="Аватар" id="avatar"><option value="🌿">Росток</option><option value="🦊">Лис</option><option value="🦋">Бабочка</option><option value="🦉">Сова</option></select>
- <input id="nickname" aria-label="Имя игрока" minlength="2" maxlength="24" placeholder="Имя игрока" required><button class="gold">Создать профиль</button></form>
- <button onclick="transfer(false)">У меня есть файл профиля</button></section>`;
+ const transferTools=(online.pk?'<div class="syncStatus">Привязано к Пикабу</div>':
+ '<section class="vault"><button class="gold" onclick="joinStart()">'+(online.token?'Привязать к Пикабу':'Войти через Пикабу')+'</button></section>')+
+ (online.token?`<details><summary>Облако и перенос профиля</summary><button onclick="sync()">Синхронизировать</button><button onclick="sync(true)">Восстановить из облака</button>${!online.pk||online.legacyToken?'<button onclick="transfer(true)">Скачать файл профиля</button>':'<p>Для переноса войди на другом устройстве в тот же аккаунт Пикабу.</p>'}</details>`:
+ '<button onclick="transfer(false)">У меня есть файл профиля</button>');
  app.innerHTML=header()+`<main class="profile honours">
  <div class="shelfSwitch"><button aria-pressed="${!board}" onclick="ranking()">Профиль</button><button aria-pressed="${board}" onclick="standings()">Рейтинг</button></div>
  ${board?`<section class="arena">

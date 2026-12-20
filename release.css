@@ -34,3 +34,28 @@ button.video:disabled{opacity:.55;cursor:default}#adWait{z-index:9999}
 .pkPanel details{margin-top:12px}
 .pkPanel button:disabled{opacity:.68}
 @media(max-width:370px){.pkPanel .pkLine{font-size:12px;padding:8px 4px}}
+#joinBox{text-align:center;max-width:340px;margin:auto;padding:10px 0 0}
+#joinBox h2{font:600 25px/1.15 Lora,serif;color:#fff4d4;margin:12px auto}
+#joinBox p,#joinBox small{display:block;line-height:1.35;font-size:14px;margin:10px auto;overflow-wrap:anywhere}
+#joinBox fieldset{border:none;display:flex;justify-content:center;gap:6px;padding:8px 0 14px;margin:0;min-width:0}
+#joinBox legend,#joinBox label{font-size:13px;color:#ffdd97}
+#joinBox fieldset label{position:relative;cursor:pointer}
+#joinBox fieldset input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+#joinBox fieldset span{display:grid;place-items:center;width:clamp(43px,14vw,61px);aspect-ratio:1;border:2px solid #679497;border-radius:50%;background:#102f40}
+#joinBox fieldset .glyph{width:72%;height:72%}
+#joinBox fieldset input:checked+span{background:#236e66;border-color:#ffda78;box-shadow:0 0 0 2px #64461d,0 0 16px #f7bd4d65}
+#joinBox fieldset input:focus-visible+span{outline:2px solid white;outline-offset:3px}
+#joinName{display:block;font:700 18px Nunito,sans-serif;width:100%;padding:10px;border:1px solid #84bcbd;border-radius:13px;color:white;background:#0a2b3b;text-align:center;margin:6px auto}
+#joinBox .gold{width:100%;margin:5px auto}
+#joinBox .joinSkip{font-size:13px;background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:#bce6ed;padding:9px}
+@media(max-height:700px){
+ dialog:has(#joinBox){padding:12px 16px;max-height:96dvh}
+ #joinBox{padding:0}
+ #joinBox h2{margin:5px auto;font-size:21px}
+ #joinBox p,#joinBox small{font-size:12px;margin:6px auto}
+ #joinBox fieldset{padding:4px 0 7px}
+ #joinBox fieldset span{width:44px}
+ #joinName{margin:4px 0;padding:6px;font-size:16px}
+ #joinBox .gold{margin:2px auto;padding:10px}
+ #joinBox .joinSkip{padding:7px}
+}

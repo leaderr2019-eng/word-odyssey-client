@@ -121,8 +121,8 @@ async function launchGame(){
   }
  }
  let sent=false;
- function ready(){if(!portal||sent||!startedGame)return;sent=true;playing=false;setTimeout(()=>pkRefresh(false,true),0);
-  try{if(channel==='pikabu')portal.gameStarted();else portal.features.LoadingAPI.ready()}catch{}lifecycle()}
+ function ready(){if(!portal||sent||!startedGame)return;sent=true;playing=false;
+  try{if(channel==='pikabu')portal.gameStarted();else portal.features.LoadingAPI.ready()}catch{}lifecycle();pkWelcome()}
  await enterWorld(Promise.race([connect().then(ready).catch(()=>{}),new Promise(r=>setTimeout(r,3500))]));
  nextAd=Date.now()+adGap;adHiddenAt=document.hidden?Date.now():null;startedGame=true;ready();lifecycle()
 }
