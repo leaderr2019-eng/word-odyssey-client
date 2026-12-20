@@ -1,1 +1,1 @@
-const channel='web';
+const channel='pikabu';

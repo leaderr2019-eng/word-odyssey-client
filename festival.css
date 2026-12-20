@@ -1,0 +1,150 @@
+.festival.green{gap:12px}
+.festival h2{margin:0}
+.festival button,.questBook button,.snowBook button,.fortune button,.reveal button{font-weight:800}
+.festival .snowBanner{isolation:isolate;overflow:hidden;position:relative;text-align:left;width:100%;display:grid;justify-items:start;gap:4px;padding:17px;border-radius:22px;border:1px solid #ffe4a8ba;background:linear-gradient(98deg,#06213df7,#092948ad 50%,#142c4433),url(view-21.webp) center 46%/cover;box-shadow:inset 0 1px #fff3,0 5px 16px #01152580}
+.snowBanner strong{font:600 clamp(21px,6.1vw,30px) Lora;text-shadow:0 2px 6px #032241}
+.snowCount{font-size:14px;color:#cbf5ff}
+.toSnow{margin-top:5px;font:800 14px Nunito;border-radius:19px;padding:7px 19px;background:linear-gradient(#fff4b1,#ffb537);color:#542b0a;box-shadow:0 2px #a35b22}
+.snowBanner>.gem{position:absolute;width:30%;height:auto;aspect-ratio:1;right:4%;bottom:10%;filter:drop-shadow(0 4px 9px #ffcd6988)}
+.snowBanner:before{content:'';position:absolute;inset:-70px 0 0;background-image:radial-gradient(circle,#fff 1px,transparent 2px),radial-gradient(circle,#fff 1.5px,transparent 2px);background-size:69px 35px,95px 70px;background-position:0 0,24px 13px;opacity:.5;z-index:-1}
+.festivalGrid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.festivalGrid button{position:relative;display:grid;place-items:center;gap:1px;min-height:clamp(90px,13.2dvh,135px);border:1px solid #addffe66;padding:8px 2px;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,#285d80,#103149 87%);box-shadow:inset 0 1px #fff2,0 4px 12px #01152555}
+.festivalGrid .waitingPrize{background:radial-gradient(ellipse at 50% 0,#257b7b,#0d3949 95%);border-color:#ffda8f}
+.waitingPrize:before{content:'';position:absolute;right:10px;top:10px;width:9px;height:9px;border-radius:50%;background:#ffbc37;border:1px solid #fff4bd;box-shadow:0 0 8px #ffc843aa}
+.festivalGrid b{font:800 clamp(14px,4vw,17px) Nunito}
+.festivalGrid small{font-size:13px;color:#badcf0;opacity:1}
+.waitingPrize small{color:#ffdc81}
+.festivalGrid .gem,.tinyWheel{width:clamp(42px,6.5dvh,70px);height:auto;aspect-ratio:1;filter:drop-shadow(0 3px 4px #04182788)}
+.tinyWheel,#fortuneDisc{border-radius:50%;background:repeating-conic-gradient(from -36deg,#ffe4a4 0 1deg,transparent 1deg 72deg),radial-gradient(transparent 62%,#06133055),conic-gradient(from -36deg,#d35168 0 72deg,#5274d7 72deg 144deg,#229e87 144deg 216deg,#8d55c9 216deg 288deg,#df8532 288deg)}
+.tinyWheel{display:grid;place-items:center;border:4px solid #ffcc5e;scale:.89;box-shadow:0 0 0 2px #884219}
+.tinyWheel:before{content:'';width:30%;aspect-ratio:1;background:#ffe88c;border-radius:50%;border:2px solid #99511b}
+dialog:has(.fortune,.questBook,.snowBook,.reveal){width:min(410px,96vw);max-width:96vw;max-height:96dvh;padding:18px;overflow-x:hidden}
+.fortune,.questBook,.snowBook,.reveal{position:relative}
+.fortune h2,.questBook h2,.snowBook h2,.reveal h2{margin:8px 0 14px;font-size:clamp(21px,6.4vw,27px)}
+.snowSummary{border-radius:16px;background:linear-gradient(90deg,#0b304aad,#0e2545af),url(view-21.webp) center 55%/cover;display:flex;align-items:center;justify-content:space-evenly;gap:6px;min-height:84px;border:1px solid #aee4ff77;text-shadow:0 2px 3px #011527;font:800 13px Nunito;text-align:left}
+.snowSummary b{font-size:25px}
+.winterLine,.questLine{display:grid;grid-template-columns:18% 1fr 30%;align-items:center;gap:8px;padding:8px;margin:9px 0 0;background:linear-gradient(120deg,#143b58,#0a253f);border:1px solid #d5eeff44;border-radius:17px;text-align:left;font:800 15px Nunito}
+.winterLine>.gem{width:100%;height:auto;aspect-ratio:1}
+.questLine{grid-template-columns:1fr 30%;padding:12px;min-height:75px}
+.questBook h3{margin:14px auto 3px;font:600 19px Lora}
+.winterLine button,.questLine button{padding:9px 1px;font-size:14px}
+.winterLine button:disabled,.questLine button:disabled{opacity:1;background:#102940;color:#b8d7e9;border-color:#64b2de44;font-size:12px}
+.winterLine.opened button,.questLine.justWon button{background:#14524e;color:#b5fed9}
+.winterLine small,.questLine small{display:block;color:#ffdd98;opacity:1;font-size:13px;margin:2px 0 4px}
+.winterLine small .gem,.questLine button .gem{width:19px;height:19px}
+.questLine button small{margin:0;color:#6b3914}
+.unsealed{border-color:#ffcc74;background:linear-gradient(125deg,#215e64,#143c53)}
+.sealed>.gem,.opened>.gem{filter:grayscale(.6);opacity:.73}
+.questLine .gauge,.winterLine .gauge{height:6px}
+.turntable{position:relative;isolation:isolate;background:linear-gradient(150deg,#fff1ad,#e89332 42%,#c97a28 58%,#ffe4a1);border-radius:50%;width:min(76vw,310px,50dvh);aspect-ratio:1;margin:29px auto 20px;box-shadow:0 0 0 2px #fff4c2,0 5px 0 3px #924a29,0 12px 25px #011731aa,0 0 28px #ffca6744}
+#fortuneDisc{position:absolute;inset:5%;box-shadow:0 0 0 2px #a65921,inset 0 3px 11px #35124466}
+.wedge{display:flex;flex-direction:column;align-items:center;gap:1px;position:absolute;top:4%;height:46%;left:30%;width:40%;transform-origin:50% 100%;font:800 clamp(16px,5vw,22px) Nunito;text-shadow:0 2px 2px #13192599;color:#fff}
+.wedge .gem{width:41%;height:auto;aspect-ratio:1}
+.bulbs{position:absolute;inset:0}
+.bulbs i{position:absolute;left:48.9%;top:1.55%;height:48.45%;width:2.2%;transform-origin:bottom center;transform:rotate(calc(var(--j)*14.4deg))}
+.bulbs i:before{content:'';display:block;aspect-ratio:1;background:#fff9cb;box-shadow:0 0 3px #fff,0 1px 2px #b06718;border-radius:50%}
+.turntable .pointer{position:absolute;width:13%;height:14%;top:-6%;left:43.5%;z-index:2;filter:drop-shadow(0 3px 2px #58171499)}
+.pointer:before,.pointer:after{content:'';position:absolute;inset:0;background:#ffe9a7;clip-path:polygon(0 20%,50% 0,100% 20%,50% 100%)}
+.pointer:after{inset:10% 12% 18%;background:linear-gradient(100deg,#ff7c68,#ba1540)}
+.boss{display:grid;place-items:center;position:absolute;inset:39%;border-radius:50%;color:#932f27;background:linear-gradient(#fff4b1,#ffaf28);border:3px solid #fff0a8;box-shadow:0 2px 0 3px #914d23,0 4px 9px #41204f77;font:800 29px Nunito}
+#win{min-height:40px;display:flex;align-items:center;justify-content:center;gap:6px;font:800 16px Nunito;color:#ffe4a0}
+#win .gem{width:33px;height:33px}
+.wheelPanel .gold,.reveal .gold{width:88%;font-size:18px;margin:6px 0}
+.wheelPanel .gold:disabled{background:#14474d;color:#affed2;border:1px solid #88f7ca66;opacity:1;box-shadow:none}
+.treasureStage{position:relative;isolation:isolate;display:grid;place-items:center;width:min(78vw,330px,48dvh);aspect-ratio:1.23;margin:auto}
+.aura{position:absolute;inset:-11% 0;z-index:-1;background:repeating-conic-gradient(#ffe37c88 0 7deg,transparent 8deg 20deg);mask-image:radial-gradient(closest-side,#000,transparent)}
+.parcel{position:relative;width:59%;aspect-ratio:1;filter:drop-shadow(0 8px 5px #03142666)}
+.parcel>div{position:absolute;inset:0}
+.parcel .gem{width:100%;height:100%}
+.wrapped .lower{clip-path:polygon(0 49%,48% 64%,100% 48%,100% 100%,0 100%)}
+.wrapped .upper{clip-path:polygon(0 0,100% 0,100% 49%,48% 65%,0 50%);transform:translate(1%,-27%) rotate(-12deg)}
+.coffer .lower{clip-path:polygon(10% 55%,71% 38%,96% 50%,100% 100%,0 100%)}
+.coffer .upper{clip-path:polygon(0 0,100% 0,100% 33%,76% 43%,64% 38%,43% 41%,13% 56%,0 55%);transform-origin:13% 56%}
+.parcel .glow{background:radial-gradient(ellipse,#ffffdc,#ffdf68aa 34%,transparent 71%);inset:20% -12% 28%;mix-blend-mode:screen;pointer-events:none}
+.wrapped .glow{inset:27% -9% 25%}
+.treasureDrops{display:flex;gap:9px;justify-content:center;margin:0 auto 10px}
+.treasureDrops>div{width:43%;padding:10px 4px;border:1px solid #f1ce7b77;border-radius:18px;background:linear-gradient(135deg,#29566d,#0a263e)}
+.treasureDrops strong{color:#ffdc83;font:800 23px Nunito;vertical-align:middle}
+.treasureDrops .gem{width:33px;height:33px;margin-right:4px}
+.treasureDrops small{display:block;margin-top:3px}
+.rewardFly{position:absolute;top:44%;left:50%;translate:-50% -50%;width:10%;aspect-ratio:1;pointer-events:none}
+.rewardFly .gem{width:100%;height:100%}
+.twinkle{display:block;width:70%;height:70%;background:#fff7b6;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%)}
+@media(prefers-reduced-motion:no-preference){
+ .snowBanner:before{animation:snowfall 7s linear infinite}
+ @keyframes snowfall{to{transform:translateY(70px)}}
+ .snowBanner>.gem,.unsealed>.gem{animation:chestFloat 2.8s ease-in-out infinite}
+ .bulbs i:nth-child(odd):before{animation:pulseBulb .85s alternate infinite}
+ @keyframes pulseBulb{to{background:#fff;box-shadow:0 0 7px 2px #fffcad}}
+ .brightSector .gem,.justWon button{animation:shore .44s both}
+ .parcel{animation:rustle .52s ease-in-out}
+ @keyframes rustle{0%{scale:.75}30%,68%{rotate:-6deg}50%,88%{rotate:6deg}}
+ .wrapped .upper{animation:unwrap .68s .49s both}
+ @keyframes unwrap{0%{transform:none}57%{transform:translate(-3%,-42%) rotate(-18deg)}}
+ .coffer .upper{animation:openLid .55s .49s both;clip-path:polygon(0 0,100% 0,100% 33%,76% 43%,64% 38%,43% 41%,13% 56%,0 55%)}
+ @keyframes openLid{0%{transform:rotate(22deg) translateY(3%)}70%{transform:rotate(-6deg)}}
+ .coffer .lower{animation:showGold .46s .46s backwards}
+ @keyframes showGold{from{clip-path:polygon(10% 55%,71% 59%,96% 50%,100% 100%,0 100%)}}
+ .aura{animation:fan 14s linear infinite}
+ @keyframes fan{to{rotate:360deg}}
+ .parcel .glow{animation:flashLoot 1.4s .47s both}
+ @keyframes flashLoot{0%{scale:.1;opacity:0}32%{scale:1.18;opacity:.96}100%{opacity:.15}}
+ .treasureDrops>div{animation:shore .48s .8s both}
+ .treasureDrops>div+div{animation-delay:.99s}
+}
+@media(max-width:355px),(max-height:706px){
+ .festival.green{gap:7px}
+ .festival .snowBanner{padding:9px 14px;gap:1px}
+ .festivalGrid{gap:7px}
+ .festivalGrid button{min-height:0;padding:5px 2px;gap:0}
+ .festivalGrid .gem,.tinyWheel{width:clamp(30px,5.6dvh,42px)}
+ .festivalGrid b{font-size:13px}
+ .festivalGrid small{font-size:11px}
+ .festival h2{font-size:22px}
+ .snowCount{font-size:12px}
+ .snowBanner strong{font-size:19px}
+ .toSnow{padding:4px 12px;margin-top:3px;font-size:13px}
+ .snowBanner>.gem{width:24%}
+ dialog:has(.fortune,.questBook,.snowBook,.reveal){padding:12px}
+ .winterLine,.questLine{min-height:0;padding:6px;gap:5px;font-size:13px}
+ .snowSummary{min-height:62px;font-size:12px}
+ .winterLine button,.questLine button,.winterLine button:disabled{font-size:11px}
+ .questLine small,.winterLine small{font-size:11px}
+ .winterLine small .gem{width:15px;height:15px}
+ .treasureDrops strong{font-size:18px}
+ .treasureDrops .gem{width:25px;height:25px}
+ .turntable{margin:23px auto 11px}
+ #win{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:530px) and (min-width:560px){
+ dialog:has(.fortune,.reveal){width:min(710px,96vw)}
+ .fortune,.reveal{display:grid;grid-template-columns:52% 46%;grid-template-rows:auto auto auto auto;gap:4px;align-items:center;align-content:center}
+ .turntable,.treasureStage{grid-column:1;grid-row:1/5;width:min(100%,72dvh)}
+ .fortune>:not(.turntable,.dismiss),.reveal>:not(.treasureStage,.dismiss){grid-column:2}
+ .fortune .wheelPanel,.reveal .treasureDrops{width:100%}
+ .reveal .gold{margin:0 auto}
+}
+#fortuneDisc{transform:rotate(var(--spin))}
+.wedge{transform:rotate(var(--pos));top:0;height:50%;justify-content:center}
+.wedge>span{display:grid;place-items:center;position:absolute;top:31%;width:100%;transform:translateY(-50%) rotate(calc(0deg - var(--pos) - var(--spin)));line-height:1.04}
+.wedge .gem{width:37%}
+.treasureStage{overflow:clip;overflow-clip-margin:6px}
+.wrapped .filling{inset:43% 8% 29%;background:linear-gradient(#ffbd56,#612013 12%,#390e0e);clip-path:polygon(0 26%,50% 1%,100% 26%,100% 87%,50% 100%,0 87%)}
+.wrapped .filling .gem{width:31%;height:auto;aspect-ratio:1;position:relative;top:12%;rotate:15deg}
+.wrapped .filling .gem:nth-child(2){rotate:-14deg;top:2%}
+@media(prefers-reduced-motion:reduce){.parcel .glow{opacity:.18}}
+@media(max-height:706px) and (min-width:500px){
+ .festival .snowBanner>.gem{height:90%;width:auto;aspect-ratio:1;bottom:5%}
+}
+.rimMask{position:absolute;inset:5%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #a65921}
+.rimMask #fortuneDisc{inset:0}
+@media(orientation:landscape) and (max-height:530px) and (min-width:630px){
+ dialog:has(.snowBook,.questBook){width:min(745px,96vw)}
+ .snowBook,.questBook{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:center}
+ .snowBook>.overline,.questBook>.overline,.snowBook>h2,.questBook>h2{grid-column:span 2;margin:0}
+ .snowSummary,.winterLine,.questLine{margin:0;min-height:73px}
+ .winterLine>.gem{max-width:49px}
+ .snowSummary{height:100%}
+ .questBook h3{margin:0;font:600 16px Lora}
+ .questLine{padding:9px}
+}

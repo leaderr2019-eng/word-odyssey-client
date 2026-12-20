@@ -1,5 +1,9 @@
 const HOST='https://word-odyssey-server.onrender.com', OKEY='wo-online';
-let online=JSON.parse(localStorage.getItem(OKEY)||'{}');
+let online={};
+try{
+ const profile=JSON.parse(localStorage.getItem(OKEY)||'{}');
+ if(profile&&typeof profile==='object'&&!Array.isArray(profile))online=profile
+}catch{ /* The local game remains available if the profile cache is unreadable. */ }
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const canon=x=>JSON.stringify(x,(_,v)=>v && typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
@@ -60,7 +64,7 @@ async function sync(restore=false){
    if(local===online.base&&['home','ranking'].includes(screen)&&!modal.open&&!sprint)return adopt(d);
    conflict=d;notice('Выбери версию в профиле');return;
   }
-  if(d.profile.rules!==9)return notice('Обнови сервер до v0.9');
+  if(d.profile.rules!==9||d.profile.answerEdition!==answerEdition)return notice('Нужен сервер 0.9.1 · прогресс сохранён на устройстве');
   online.revision=d.revision;collectCredit();local=canon(state);
   const sent=state.level;
   if(remote!==local){
@@ -71,7 +75,7 @@ async function sync(restore=false){
   online.proofs=(online.proofs||[]).filter(p=>p.level>=sent);
   online.base=local;storeProfile();
   notice('Синхронизировано · № '+online.revision);
-  if(screen==='ranking'){drawProfile();loadRanking()}
+  if(screen==='ranking'){drawProfile();if($('ranks'))loadRanking()}
   if(local!==canon(state))plan();
  }catch(e){
   if(e.code===422)return notice('Проверь сохранение · сервер отклонил данные');notice(e.code===401?'Нет доступа к профилю':e.code===409?'Версия изменилась, сверяем…':'Сохранено локально · повторим позже');
@@ -81,30 +85,6 @@ async function sync(restore=false){
 const tiers=['Бронзовая','Серебряная','Золотая','Платиновая','Алмазная','Мастерская','Легендарная'];
 const steps=[0,5,15,30,50,80,120];
 const tier=n=>steps.filter(x=>x<=n).length-1;
-function drawProfile(){
- if(!$('playerCard')||!online.token)return;
- let n=online.weekly||0,i=tier(n),next=steps[i+1];
- $('playerCard').innerHTML=`<div class="crest rim${frameAllowed(state.border)?state.border:0}">${esc(online.avatar)}</div><h2>${esc(online.name)}</h2>${progressPanel()}
- <div class="stats"><span>Уровень<b>${state.level+1}</b></span><span>Всего очков<b>${online.score||0}</b></span><span>За неделю<b>${n}</b></span></div>
- <button class="league" onclick="leagueInfo()">✦  ${tiers[i]} лига  ›</button>
- <progress max="${next?next-steps[i]:1}" value="${next?n-steps[i]:1}"></progress>
- <small>${next?'До следующей лиги осталось '+(next-n)+' очк.':'Высшая лига'}</small>`;
-}
-function leagueInfo(){cupRules()}
-function ranking(){
- screen='ranking';daily=false;window.scrollTo(0,0);
- app.innerHTML=header()+`<main class="profile">
- <section class="panel summit" id="playerCard">${online.token?'':`<h2>Профиль игрока</h2><p>Сохраняй игру на разных устройствах</p>
- <form onsubmit="registerOnline(event)"><select aria-label="Аватар" id="avatar"><option value="🌿">Росток</option><option value="🦊">Лис</option><option value="🦋">Бабочка</option><option value="🦉">Сова</option></select>
- <input id="nickname" minlength="2" maxlength="24" placeholder="Имя игрока" required><button class="gold">Создать профиль</button></form>
- ${progressPanel()}<button onclick="transfer(false)">У меня есть файл профиля</button>`}</section>
- <div class="syncStatus">${esc(statusText)}</div>
- <button id="resolve" class="gold" onclick="resolveCloud()" ${conflict?'':'hidden'}>Выбрать версию</button>
- ${online.token?`<details><summary>Облако и перенос профиля</summary><button onclick="sync()">Синхронизировать</button><button onclick="sync(true)">Восстановить из облака</button><button onclick="transfer(true)">Скачать файл профиля</button></details>`:''}
- ${cupInfo()}<section class="panel"><div class="tabs"><button onclick="tab=1;drawRanks()">За неделю</button><button onclick="tab=0;drawRanks()">За всё время</button></div><div id="ranks">Загрузка…</div></section>
- <button onclick="home()">На главную</button></main>`;
- drawProfile();loadRanking();if(!conflict)sync();
-}
 async function registerOnline(e){
  e.preventDefault();if(busy||online.token)return;
  let name=$('nickname').value.trim(),avatar=$('avatar').value;
@@ -115,16 +95,6 @@ async function registerOnline(e){
   online={url:HOST,...d.profile,token:d.token,revision:0,goal:0};storeProfile();
   busy=false;if(screen==='ranking')ranking();else plan();
  }catch{busy=false;notice('Не удалось создать профиль. Проверь подключение.')}
-}
-async function loadRanking(){
- try{boards=await api('/ranking');drawRanks()}
- catch{if($('ranks'))$('ranks').innerHTML='<button onclick="loadRanking()">Обновить рейтинг</button>'}
-}
-function drawRanks(){
- if(!$('ranks')||!boards)return;
- document.querySelectorAll('.tabs button').forEach((el,i)=>el.classList.toggle('gold',i===1-tab));
- let rows=tab?boards.weekly:boards.players;
- $('ranks').innerHTML=(tab?'<small>Неделя с '+esc(boards.week)+'</small>':'')+(rows.map((p,i)=>`<div class="rankrow ${online.id===p.id?'mine':''}"><span>${i+1}</span><span class="iconFrame rim${Number(p.frame)||0}">${esc(p.avatar)}</span><b>${esc(p.name)}<small>${tiers[tier(p.weekly)]}</small></b><strong>${Number(tab?p.weekly:p.score)}</strong></div>`).join('')||'<p>Пока нет участников</p>');
 }
 function transfer(out){
  if(!crypto.subtle)return show('Перенос','Открой игру через HTTPS или локальный файл в Chrome.');

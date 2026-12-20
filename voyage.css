@@ -1,0 +1,159 @@
+@font-face{font-family:Nunito;font-weight:600;src:url(nunito-latin-600-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-03FF,U+2000-206F}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-latin-800-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-03FF,U+2000-206F}
+@font-face{font-family:Nunito;font-weight:800;src:url(nunito-cyrillic-800-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0400-052F}
+@font-face{font-family:Lora;font-weight:600;src:url(lora-cyrillic-600-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0400-052F}
+@font-face{font-family:Cinzel;font-weight:700;src:url(cinzel-latin-700-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-03FF,U+2000-206F}
+@font-face{font-family:Nunito;font-weight:600;src:url(nunito-cyrillic-600-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0400-052F}
+@font-face{font-family:Lora;font-weight:600;src:url(lora-latin-600-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-03FF,U+2000-206F}
+body{background:#071d30 url(harbour.webp) center 52%/cover fixed;font:600 16px Nunito,system-ui,sans-serif}
+body:before{content:'';position:fixed;inset:0;backdrop-filter:blur(32px);background:#051f32a3;pointer-events:none}
+#app{box-shadow:0 0 70px #02121f77}
+#app>main{animation:none}
+#app:has(.landing):after,#dawn{background:linear-gradient(#04163877,#071e4320 30%,transparent 46%,#05203444 57%,#051f35ee 78%,#061d32 100%),url(harbour.webp) center 54%/cover}
+#app:has(.landing):before{display:none}
+#dawn{height:100dvh;width:min(100%,560px);margin:auto;overflow:hidden;display:block;transition:opacity .45s,filter .45s;letter-spacing:normal}
+#dawn.vanish{opacity:0;filter:brightness(1.7);pointer-events:none}
+#dawn section{position:absolute;bottom:9%;width:min(68%,310px);left:50%;transform:translateX(-50%)}
+#dawn output{font:600 14px Nunito;display:block;margin:12px auto}
+.loadBar,.xpTrack{height:10px;padding:2px;border-radius:20px;box-shadow:0 0 0 1px #eccc83aa,inset 0 2px 6px #000a;background:#072238}
+.loadBar i,.xpTrack i{display:block;width:0;height:100%;border-radius:8px;background:linear-gradient(#fff4b7,#ffb140);box-shadow:0 0 13px #ffc44d;transition:width .6s}
+.mark{font:700 min(12vw,6.6dvh,64px)/1.07 Cinzel,Georgia;text-align:center;filter:drop-shadow(0 3px 1px #40231488) drop-shadow(0 4px 11px #03153588);text-shadow:none;color:#fff4cd;position:relative}
+.mark em,.mark strong,#dawn .mark strong{font:inherit;display:block;letter-spacing:.015em;margin:0;background:linear-gradient(#fffce3 15%,#ffeaad 50%,#edaa44 94%);background-clip:text;color:transparent;-webkit-text-stroke:.6px #ffefbc}
+.mark em{font-size:.51em;letter-spacing:.26em;padding-left:.26em;color:#fff7d9}
+.mark small,#dawn .mark small{display:flex;align-items:center;justify-content:center;gap:12px;opacity:1;font:800 clamp(10px,1.35dvh,14px) Nunito;letter-spacing:.4em;margin-top:6px;color:#ffefc0}
+.mark small:before,.mark small:after{content:'';width:48px;height:1px;background:linear-gradient(90deg,transparent,#f4c679)}
+.mark small:after{transform:rotate(180deg)}
+.compass{display:block;width:1.26em;margin:0 auto 4px;overflow:visible}
+.needle{transform-origin:50% 50%;animation:north 1.65s cubic-bezier(.14,.74,.19,1) both}
+@keyframes north{0%{transform:rotate(-255deg)}75%{transform:rotate(24deg)}100%{transform:rotate(12deg)}}
+#dawn .mark{margin-top:14dvh;animation:markIn 1.15s ease-out both}
+#dawn .compass{width:1.85em}
+@keyframes markIn{from{transform:translateY(14px);opacity:0}to{opacity:1}}
+.dust,.breeze{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.dust i{position:absolute;animation:drift 6s ease-in-out infinite;width:3px;height:3px;border-radius:50%;background:#fffccc;box-shadow:0 0 7px 2px #ffc946}
+@keyframes drift{0%,100%{opacity:0;transform:translate(0,40px)}50%{opacity:.9}100%{transform:translate(26px,-70px)}}
+.breeze{background:linear-gradient(130deg,#0b3049,#124252bb 45%,transparent 85%);animation:sail .4s both;z-index:10}
+@keyframes sail{from{opacity:.88}to{opacity:0;transform:translateX(-28%)}}
+.gem{display:inline-block;width:1.65em;height:1.65em;background:url(treasures.webp) no-repeat;background-size:400% 400%;vertical-align:middle;flex:none;pointer-events:none;filter:drop-shadow(0 2px 2px #04182755)}
+.emblem{width:1.55em;height:1.55em;vertical-align:middle;line-height:1}
+.emblem>.gem{width:100%;height:100%;vertical-align:top}
+header button,header #coins,.tools button,.pair button{background:linear-gradient(180deg,#1d4963eb,#09273eee);border:1px solid #f5d4908c;box-shadow:inset 0 1px #fff3,0 3px 4px #071a2c55}
+header #coins{padding:6px 11px;display:flex;align-items:center;gap:4px;font-size:15px}
+header button{padding:0 10px}header [onclick="settings()"]{padding:0;width:41px}
+header .account{font:800 14px Nunito}
+.landing{padding:1dvh 0 0;gap:4px;justify-content:space-between}
+.launch{width:min(94%,365px)}
+.launch h2,dialog h2,.puzzle>b,.green h2{font:600 clamp(21px,3.3dvh,30px)/1.2 Lora,serif;color:#fff6db}
+.launch h2{margin:4px 0 9px}
+.bar{margin-bottom:13px;width:62%}
+button.gold,.launch .play{position:relative;overflow:hidden;background:linear-gradient(#fff3ab,#ffc34c 56%,#f59d31);border:1px solid #fff3bf;color:#553010;box-shadow:inset 0 2px #fff9d6, inset 0 -3px #df8029,0 3px 0 #853e1d,0 6px 15px #04162188;font-weight:800;border-radius:22px}
+button.gold:after{content:'';position:absolute;top:-50%;left:-60%;height:200%;width:30%;transform:skewX(-23deg);background:linear-gradient(90deg,transparent,#fff8,transparent);animation:glint 6s 1.5s infinite;pointer-events:none}
+@keyframes glint{0%{left:-55%}30%,100%{left:135%}}
+.launch .play{padding:11px 14px;font-size:23px}
+.pair{margin:14px 0 2px}.pair button{padding:7px 0;font-weight:800}.pair .gem{width:28px;height:28px}
+.dock{background:linear-gradient(#143750dd,#071d31);margin:0 -14px -14px;padding:8px 8px max(11px,env(safe-area-inset-bottom));border-color:#f5ce8188}
+.dock button{flex:1;padding:0 1px;gap:3px;font:800 clamp(10px,3.15vw,13px) Nunito}
+.dock .gem{width:clamp(34px,5.25dvh,50px);height:clamp(34px,5.25dvh,50px)}
+.gem.g11{transform:rotate(-12deg)}
+dialog{background:radial-gradient(ellipse at top,#276077,#11334e 55%,#0b263e);border:1.5px solid #f5d494;box-shadow:inset 0 0 0 4px #08253b, inset 0 0 0 5px #ffd48352,0 12px 50px #04132788;border-radius:27px}
+dialog[open]{animation:markIn .28s ease-out both}
+dialog::backdrop{background:#02172ca6;backdrop-filter:blur(4px)}
+dialog:has(.result,.lesson){width:min(360px,92vw);padding:24px 18px;overflow-x:hidden}
+.lesson,.result{position:relative;isolation:isolate}
+.lesson>.gem,.result>.gem{width:min(104px,16dvh);height:min(104px,16dvh);display:block;margin:auto auto 9px;animation:medal .65s both}
+@keyframes medal{from{opacity:0;transform:translateY(-22px) rotate(-17deg)}67%{transform:rotate(6deg)}}
+.lesson>small,.result>small{font-size:11px;letter-spacing:.2em;color:#ffdb8d;opacity:1}
+.lesson p{line-height:1.45;margin:14px auto 18px;max-width:260px}
+.lesson .gold,.result .gold{width:95%;font-size:18px}
+.skip{display:block;margin:12px auto 0;background:none;border:0;box-shadow:none;padding:6px;color:#c1deea;font-size:14px}
+.example{display:flex;justify-content:center;gap:5px;margin:17px auto}
+.example b,.clue{background:linear-gradient(#fff9e0,#ffd48a);border-radius:9px;color:#472e20;padding:5px 9px;font-size:21px;box-shadow:0 3px #be7437}
+.clue{display:inline-grid;place-items:center;min-width:16px;min-height:16px;vertical-align:middle;padding:2px;border-radius:4px;margin:2px;color:white;box-shadow:none}
+.clue:not(:empty){width:32px;height:36px}.exact{background:#168268}.near{background:#e8a538;color:#281d13}.absent{background:#51647c}
+.rays{position:absolute;z-index:-1;left:50%;top:min(52px,8dvh);width:290px;height:290px;translate:-50% -50%;background:repeating-conic-gradient(#ffce584d 0 7deg,transparent 7deg 17deg);mask-image:radial-gradient(#000 10%,transparent 65%);animation:revolve 28s linear infinite}
+@keyframes revolve{to{transform:rotate(360deg)}}
+.confetti{position:absolute;top:15%;left:50%;width:6px;height:9px;border-radius:2px;pointer-events:none}
+.result h2{font-size:30px}
+.loot{display:flex;justify-content:center;gap:7px;margin:18px auto}
+.loot>div{border-radius:17px;padding:10px 0;flex:1;background:#051e347a;border:1px solid #93d4ea33;animation:markIn .4s .26s both}
+.loot>div:nth-child(2){animation-delay:.37s}.loot>div:nth-child(3){animation-delay:.48s}
+.loot .gem{width:47px;height:47px}.loot strong{display:block;font:800 22px Nunito;color:#ffdd91}
+.xpLabel{display:flex;justify-content:space-between;font-size:14px}
+.xpTrack{height:8px;margin:6px auto 22px}.xpTrack i{background:#63dfcd;box-shadow:0 0 10px #63dfcd;transform-origin:left;animation:gain .8s .45s both}
+@keyframes gain{from{transform:scaleX(0)}}
+.puzzle{position:relative}
+#wheel{background:radial-gradient(circle,#fffbe9 0%,#ffeabe 70%);border:3px solid #fff4bf;box-shadow:0 0 0 3px #c58938,0 0 0 5px #ffe4a0,0 9px 16px #04142266,inset 0 0 0 2px #c3914266}
+#shuffle{padding:5px;border-radius:50%;background:#c59f5520;line-height:1}
+#shuffle .emblem{vertical-align:middle}
+.letter{font:800 clamp(20px,4.2dvh,34px) Nunito}
+#wheel #demo{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#demo path:first-child{opacity:.55}
+#current{display:flex;align-items:center;justify-content:center;gap:4px}
+#current b{color:#fff3c9;letter-spacing:1px;font-size:17px}
+#current .got{color:#8bfde0}
+#leaveLesson{position:absolute;right:0;top:43%;font-size:11px;padding:6px;z-index:3}
+#message{font-size:clamp(12px,3.55vw,15px)}.tools button{padding:7px 12px;font-weight:800}
+.tools .gem,.tools .emblem{width:26px;height:26px}.tools .emblem .gem{width:100%;height:100%}
+#shuffle.tip{animation:breathe .7s ease-in-out 4 alternate}
+@media(max-height:700px){.landing{padding:0}.launch h2{font-size:21px}.dock{margin:0 -10px -10px}.launch .play{padding:7px 12px;font-size:20px}.pair button{padding:4px}.mark .compass{width:1em}.tools button{padding:4px 8px}.pair{margin-top:11px}.loot{margin:10px auto}.result h2{font-size:25px}}
+@media(max-height:550px) and (orientation:landscape){.landing{flex-direction:row;gap:10px}.brand,.launch{flex:1}.dock button{display:flex;align-items:center;justify-content:center}.dock .gem{width:26px;height:26px}.mark{font-size:6.5dvh}#leaveLesson{left:0;right:auto;top:76%}.lesson>.gem,.result>.gem{height:44px;width:44px}.loot .gem{height:28px;width:28px}.loot>div{padding:2px}.xpTrack{margin-bottom:8px}dialog:has(.lesson,.result){padding:11px 16px}.lesson p,.example{margin:7px auto}.skip{margin:5px auto}.result h2{margin-bottom:4px;font-size:22px}.puzzle>small{margin-top:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.brand .mark{font:700 min(11.6vw,5.75dvh,60px)/1.07 Cinzel,Georgia;letter-spacing:0}
+.brand .compass{width:1.12em}
+.brand .mark small{font-size:clamp(9px,1.25dvh,12px);letter-spacing:.38em}
+#app:has(.landing){background:#082139}
+#wheel:before{content:'';position:absolute;inset:2%;border-radius:50%;background:repeating-conic-gradient(#b37735 0deg 1deg,transparent 1deg 6deg);mask-image:radial-gradient(closest-side,transparent 94%,#000 95%);opacity:.48;pointer-events:none}
+#shuffle{background:radial-gradient(circle,#fffbe9,#f2d394);box-shadow:0 2px 3px #8f4c2526,inset 0 0 0 1px #e0b972;border-radius:50%;width:21%;height:21%;display:grid;place-items:center;padding:0;font-size:clamp(20px,3.8vh,32px)}
+#shuffle .emblem{display:grid;place-items:center}
+#shuffle .emblem svg{width:100%;height:100%}
+#demo{pointer-events:none!important}#leaveLesson{top:auto;bottom:calc(50% + 6px)}
+.puzzle:has(#leaveLesson) #current{padding-right:44px}
+#current{font-weight:800}
+@media(max-height:700px){.brand .mark{font-size:5.1dvh}.brand .compass{width:.9em}.mark small{margin-top:3px}.landing .launch h2{margin:2px 0 6px}.dock{padding-bottom:8px}.pair .gem{width:22px;height:22px}}
+@media(max-height:550px) and (orientation:landscape){.brand .mark{font-size:6.5dvh}#leaveLesson{position:static;grid-column:1;grid-row:6}.puzzle:has(#leaveLesson) #current{padding-right:0}}
+.lessonStrip{display:flex;align-items:center;justify-content:center;gap:14px;grid-row:5}
+.puzzle .lessonStrip #current{padding:0}
+.lessonStrip #leaveLesson{position:static;padding:3px 8px;line-height:1.35}
+@media(max-height:630px){.puzzle:has(.lessonStrip){gap:2px}}
+
+#wheel{background:radial-gradient(circle,#d5faff77,#95dcff99);backdrop-filter:blur(7px);border:2px solid #e4ffffd9;box-shadow:0 0 0 5px #bdefff42,inset 0 0 20px #fff9,0 6px 20px #06263555}
+#wheel:before{display:none}
+#wheel .letter,.mosaic b{color:white;background:linear-gradient(hsl(var(--h) 88% 70%),hsl(var(--h) 76% 45%));border:1px solid #ffffffcf;text-shadow:0 1px 3px #16244299;box-shadow:inset 0 2px 3px #fff6,0 3px 5px #10224c55}
+#wheel .letter.sel{background:#14465c;outline:3px solid #fff}
+#wheel .letter.guide{outline:4px solid #ffdc65;box-shadow:0 0 0 6px #163c55}
+.mosaic{display:grid;gap:2px;justify-content:center;margin:10px auto 16px}
+.mosaic b{display:grid;place-items:center;aspect-ratio:1;border-radius:20%;line-height:1}
+.result:has(.mosaic)>.gem{display:none}
+.result .mosaic b:empty{visibility:hidden}
+@media(max-height:610px){.mosaic{display:none}.result:has(.mosaic)>.gem{display:block}}
+
+.landing .launch{position:relative;padding:14px 14px 12px;border-radius:26px;background:linear-gradient(165deg,#214663cf,#062139eb 74%);border:1px solid #ffe4a570;box-shadow:inset 0 1px #fff3,0 8px 25px #02142566;backdrop-filter:blur(8px)}
+.launch>small{font:800 11px Nunito;letter-spacing:.18em}
+.launch h2{margin-bottom:2px}
+.route{display:flex;align-items:center;justify-content:center;gap:clamp(5px,2vw,10px);margin:0 auto 9px;color:#ffdd98;font:800 13px Nunito}
+.route i:where(:not(.gem)){width:7px;height:7px;border-radius:50%;background:#10273b;box-shadow:0 0 0 1px #9dc4db}
+.route .past{background:#ffcf65;box-shadow:0 0 4px #ffca67}
+.route .here{background:#fffadc;box-shadow:0 0 0 2px #ffc55b,0 0 12px 4px #ffb93d99;transform:rotate(45deg);border-radius:1px}
+.route .gem{width:31px;height:31px;margin-right:-4px}
+.launch .play{border-radius:30px}
+.launch .pair button{background:linear-gradient(#2c607b,#123b58);border-color:#90c9dd88}
+.dock button:active,.pair button:active{transform:scale(.94)}
+.loot>div{background:radial-gradient(ellipse at 50% 20%,var(--light),#031932ba 78%);border-color:var(--light)}
+.loot>div:first-child{--light:#ffbd404d}
+.loot>div:nth-child(2){--light:#91ee6155;animation-delay:.435s}
+.loot>div:nth-child(3){--light:#33cfff55;animation-delay:.61s}
+.loot>div:nth-child(2) strong{color:#c1fa93}
+.loot>div:nth-child(3) strong{color:#98ebff}
+.result .xpLabel span{color:#ffdc88;font-weight:800}
+@media(max-height:710px){.landing .launch{padding:7px 10px}.route{margin-bottom:5px}.route .gem{height:24px;width:24px}.launch .pair{margin-top:9px}}
+@media(max-width:350px){.launch .pair button{font-size:12px;gap:3px}.route{gap:5px}}
+@media(prefers-reduced-motion:no-preference){
+.landing .launch{animation:landIn .55s ease-out both}
+.landing .brand{animation:landIn .8s ease-out both}
+.route .gem{animation:chestFloat 2.8s ease-in-out infinite}
+.launch .play:after{content:'';position:absolute;inset:0 auto 0 -45%;width:35%;background:linear-gradient(90deg,transparent,#fff8,transparent);animation:glint 5s infinite;pointer-events:none}
+@keyframes landIn{from{opacity:0;transform:translateY(14px)}}
+@keyframes chestFloat{50%{transform:translateY(-3px) rotate(5deg)}}
+@keyframes glint{0%,65%{transform:translateX(0) skew(-23deg)}95%,100%{transform:translateX(460%) skew(-23deg)}}
+}
+@media(prefers-reduced-motion:reduce){.landing *,.result *{animation:none!important;transition:none!important}}

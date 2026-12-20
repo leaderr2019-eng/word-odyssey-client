@@ -1,0 +1,33 @@
+dialog:has(.mixPanel){width:min(360px,94vw);max-width:96vw;max-height:96dvh;padding:20px}
+.mixPanel{position:relative}
+.mixPanel h2{margin:8px 0 16px}
+.mixRow{background:linear-gradient(125deg,#174661,#0a253f);border-radius:18px;border:1px solid #91d6f238;box-shadow:0 3px 8px #04192d44;padding:11px 15px 6px;margin:9px auto}
+.mixRow label,.mixRow div{display:flex;align-items:center;justify-content:space-between;font:800 16px Nunito;gap:12px}
+.mixRow label{position:relative;cursor:pointer;min-height:32px}
+.mixRow label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.mixRow label span{order:2;width:44px;height:24px;padding:3px;background:#061e30;border-radius:20px;box-shadow:0 0 0 1px #98bfd861}
+.mixRow label span:before{content:'';display:block;width:18px;height:18px;border-radius:50%;background:#a4bece;transition:transform .18s}
+.mixRow input:checked+span{background:#187b76}
+.mixRow input:checked+span:before{transform:translateX(20px);background:linear-gradient(#fff5b7,#ffba47);box-shadow:0 2px 3px #03322888}
+.mixRow input:focus-visible+span{outline:2px solid #ffe4a0}
+.mixRow input[type=range]{appearance:none;min-width:0;flex:1;height:35px;background:linear-gradient(to right,#ffcd69 var(--level),#6386a1a1 var(--level)) center/100% 5px no-repeat;cursor:pointer;margin:1px 0;touch-action:pan-y}
+.mixRow input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;background:linear-gradient(#fffdde,#ffbc4c);border:1px solid #fff3cc;border-radius:50%;box-shadow:0 2px 6px #04172d}
+.mixRow input[type=range]::-moz-range-thumb{width:18px;height:18px;background:#ffcd69;border-radius:50%}
+.mixRow output{color:#ffdc91;min-width:44px;font:800 14px Nunito;text-align:right}
+.mixRow:has(:disabled) div{opacity:.42}
+.mixPanel small{display:block;color:#b9e8ff;opacity:1;margin:13px 0;font:600 14px Nunito}
+.mixPanel .gold{width:96%;padding:10px}
+@media(max-height:575px){
+ dialog:has(.mixPanel){padding:12px}
+ .mixPanel h2,.mixPanel small{margin:4px 0}
+ .mixRow{margin:5px auto;padding:3px 11px}
+ .mixRow label{font-size:14px}
+ .mixPanel .gold{padding:7px}
+}
+@media(orientation:landscape) and (max-height:430px) and (min-width:540px){
+ dialog:has(.mixPanel){width:min(560px,94vw);padding:14px 18px}
+ .mixPanel .mixRow{display:grid;grid-template-columns:45% 51%;justify-content:space-between;padding:6px 12px}
+ .mixRow label{gap:4px}
+ .mixPanel small{margin:8px 0}
+ .mixPanel .gold{width:64%}
+}
