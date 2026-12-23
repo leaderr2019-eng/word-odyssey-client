@@ -274,7 +274,7 @@ const mixer = (() => {
  }
  function settings(){
   travelDialog(`<section class="mixPanel">${closeTravel()}
-   <div class="overline">Word Odyssey · 1.11.0</div><h2>Настройки звука</h2>
+   <div class="overline">Word Odyssey · 1.11.1</div><h2>Настройки звука</h2>
    ${prefs.map(([id,label],j)=>`<div id="mix-${id}" class="mixRow" style="--level:${vol[id]}%">
    <label><input type="checkbox" ${enabled[id]?'checked':''} onchange="mixer.change('${id}',this.checked,false)"><span></span>${label}</label>
    <div><input type="range" min="0" max="100" step="1" value="${vol[id]}" aria-label="Громкость · ${label}" ${enabled[id]?'':'disabled'} oninput="mixer.change('${id}',this.value,true)" onchange="${j===0?"mixer.fx('letter',3)":''}"><output>${vol[id]}%</output></div></div>`).join('')}
