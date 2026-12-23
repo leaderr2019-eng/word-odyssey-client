@@ -148,3 +148,16 @@ dialog:has(.fortune,.questBook,.snowBook,.reveal){width:min(410px,96vw);max-widt
  .questBook h3{margin:0;font:600 16px Lora}
  .questLine{padding:9px}
 }
+
+
+/* Reward artwork is a complete open-chest sprite; never split its coins. */
+.coffer .lower{clip-path:none;animation:none}
+.coffer .upper{display:none;animation:none}
+@media(prefers-reduced-motion:no-preference){
+ .coffer .lower{animation:chestReveal .55s .49s both}
+ @keyframes chestReveal{0%{transform:scale(.88);filter:brightness(.85)}70%{transform:scale(1.05);filter:brightness(1.12)}100%{transform:none;filter:none}}
+}
+/* Replace browser/WebView focus rectangle with an accessible gold ring. */
+button.dismiss{-webkit-tap-highlight-color:transparent;outline:none}
+button.dismiss:focus{outline:none}
+button.dismiss:focus-visible{outline:2px solid #ffe4a0;outline-offset:3px;border-radius:50%}
