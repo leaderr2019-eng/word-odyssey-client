@@ -1,8 +1,15 @@
-const HOST='https://word-odyssey-server.onrender.com';let OKEY='wo-online';
+const HOST='https://word-odyssey-api-po92.onrender.com';
+const LEGACY_HOST='https://word-odyssey-server.onrender.com';let OKEY='wo-online';
 let online={};
 try{
  const profile=JSON.parse(localStorage.getItem(OKEY)||'{}');
- if(profile&&typeof profile==='object'&&!Array.isArray(profile))online=profile
+ if(profile&&typeof profile==='object'&&!Array.isArray(profile)){
+  online=profile;
+  // The new Render service uses the same production database and accounts.
+  if(typeof online.url==='string'&&online.url.replace(/\/$/,'')===LEGACY_HOST){
+   online.url=HOST;localStorage.setItem(OKEY,JSON.stringify(online));
+  }
+ }
 }catch{ /* The local game remains available if the profile cache is unreadable. */ }
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
